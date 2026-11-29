@@ -65,5 +65,5 @@ body[data-phase="5"] .scene-visual{background:radial-gradient(ellipse at 50% 48%
 .ambient-button:hover{background:#1c5558}.ambient-button:focus-visible{outline:2px solid #c5fff1;outline-offset:2px}
 .ambient-volume-label,.ambient-status{font-size:10px;color:#a5d6d1;white-space:nowrap}
 #amb-volume{width:75px;accent-color:#8be5ce;cursor:pointer}
-@media(max-width:1030px){.header-actions{flex-wrap:wrap;justify-content:flex-end;gap:10px}.ambient-controls{order:3;width:100%;justify-content:flex-end}
+@media(max-width:1030px){.header-actions{flex-wrap:wrap;justify-content:flex-end;gap:10px}.ambient-controls{order:3;width:100%;justify-content:flex-end}}
 @media(max-width:440px){.ambient-controls{gap:6px;padding:5px 7px}.ambient-button{padding:7px}.ambient-status{max-width:105px;overflow:hidden;text-overflow:ellipsis}#amb-volume{width:54px}}
