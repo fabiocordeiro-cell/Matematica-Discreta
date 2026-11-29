@@ -68,18 +68,14 @@ body[data-phase="5"] .scene-visual{background:radial-gradient(ellipse at 50% 48%
 @media(max-width:360px){.identity-copy strong{font-size:9px}.identity-copy small{font-size:7px}.room span{font-size:8px}.challenge-pin{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-
-/* Controles independentes para música de fundo selecionada pelo jogador */
-.music-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;border:1px solid #314654;background:#12212e;border-radius:12px;padding:7px 9px;max-width:100%}
-.music-file-label,.music-action{border:1px solid #3d6570;background:#1b3440;color:#bff8eb;border-radius:8px;padding:8px 10px;cursor:pointer;font-family:inherit;font-size:12px;white-space:nowrap}
-.music-file-label:hover,.music-action:hover:not(:disabled){background:#29505b}
-#music-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-#music-file:focus-visible+.music-action,.music-file-label:focus-within{outline:2px solid #a4eada;outline-offset:2px}
-.music-action:disabled{opacity:.45;cursor:not-allowed}
-.music-volume-label{font-size:11px;color:#c0cfd5}
-#music-volume{width:74px;accent-color:#7de4c8}
-#music-status{font-size:10px;color:#9bc2c1;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:760px){.header-actions{flex-wrap:wrap;justify-content:flex-end;gap:8px}.music-controls{order:3;width:100%;justify-content:flex-end}.music-file-label{padding:7px}#music-status{max-width:105px}}
+/* Trilha tranquila sintetizada em tempo real, independente dos efeitos de resposta. */
+.ambient-controls{display:flex;gap:9px;align-items:center;padding:6px 10px;border:1px solid #2b4850;border-radius:12px;background:rgba(10,37,42,.84);max-width:100%;min-width:0}
+.ambient-button{background:#163b42;border:1px solid #2d7978;border-radius:8px;color:#c5fff1;font-family:inherit;font-size:11px;padding:8px 10px;cursor:pointer;white-space:nowrap}
+.ambient-button:hover{background:#1c5558}.ambient-button:focus-visible{outline:2px solid #c5fff1;outline-offset:2px}
+.ambient-volume-label,.ambient-status{font-size:10px;color:#a5d6d1;white-space:nowrap}
+#amb-volume{width:75px;accent-color:#8be5ce;cursor:pointer}
+@media(max-width:1030px){.header-actions{flex-wrap:wrap;justify-content:flex-end;gap:10px}.ambient-controls{order:3;width:100%;justify-content:flex-end}
+@media(max-width:440px){.ambient-controls{gap:6px;padding:5px 7px}.ambient-button{padding:7px}.ambient-status{max-width:105px;overflow:hidden;text-overflow:ellipsis}#amb-volume{width:54px}}
 
 </style>
 </head>
@@ -93,13 +89,11 @@ body[data-phase="5"] .scene-visual{background:radial-gradient(ellipse at 50% 48%
       </div>
       <div class="header-actions">
         <span class="top-status"><span class="status-light"></span> SISTEMA DE FUGA</span>
-        <div class="music-controls" role="group" aria-label="Trilha sonora da missão">
-          <label for="music-file" class="music-file-label" title="Escolher música em arquivo autorizado">♫ Escolher música</label>
-          <input id="music-file" type="file" accept="audio/*,.mp3,.ogg,.wav,.m4a" aria-label="Escolha um arquivo de áudio autorizado">
-          <button id="music-play" class="music-action" type="button" disabled aria-label="Reproduzir ou pausar música">▶</button>
-          <label class="music-volume-label" for="music-volume">Volume</label>
-          <input id="music-volume" type="range" min="0" max="100" value="24" aria-label="Volume da música">
-          <span id="music-status" role="status" aria-live="polite">Sem música</span>
+        <div class="ambient-controls" role="group" aria-label="Música de fundo">
+          <button id="amb-toggle" class="ambient-button" type="button" aria-pressed="true">♫ Música: ligada</button>
+          <label class="ambient-volume-label" for="amb-volume">Volume</label>
+          <input id="amb-volume" type="range" min="0" max="100" value="26" aria-label="Volume da música de fundo">
+          <span id="amb-status" class="ambient-status" role="status">Ambiente calmo · CC0</span>
         </div>
         <label class="audio-toggle" for="sound"><input id="sound" type="checkbox" checked><span class="switch" aria-hidden="true"></span><span>Som <span class="sound-label">ativado</span></span></label>
         <button id="quit" class="button button-quiet" type="button" aria-label="Reiniciar partida">↻ <span>Reiniciar</span></button>
@@ -181,6 +175,123 @@ body[data-phase="5"] .scene-visual{background:radial-gradient(ellipse at 50% 48%
     <footer class="site-footer"><span>© 2026 <span class="footer-divider">/</span> PROJETO 02 — MATEMÁTICA DISCRETA</span><span>UTFPR <span class="footer-divider">·</span> JOGO EDUCATIVO</span></footer>
   </div>
   <script id="question-bank" type="application/json">[{"id":"F1-01","fase":1,"enunciado":"Na Câmara de Entrada, há 2 opções de portais, 3 de símbolos e 4 de chaves. Quantas escolhas completas diferentes são possíveis?","resposta":24,"resolucao":"Pelo Princípio Fundamental da Contagem, multiplicamos as opções independentes: 2 × 3 × 4 = 24.","assunto":"Princípio Fundamental da Contagem"},{"id":"F1-02","fase":1,"enunciado":"Na Câmara de Entrada, há 3 opções de alavancas, 4 de cristais e 2 de selos. Quantas escolhas completas diferentes são possíveis?","resposta":24,"resolucao":"Pelo Princípio Fundamental da Contagem, multiplicamos as opções independentes: 3 × 4 × 2 = 24.","assunto":"Princípio Fundamental da Contagem"},{"id":"F1-03","fase":1,"enunciado":"Na Câmara de Entrada, há 4 opções de corredores, 3 de portas e 3 de códigos. Quantas escolhas completas diferentes são possíveis?","resposta":36,"resolucao":"Pelo Princípio Fundamental da Contagem, multiplicamos as opções independentes: 4 × 3 × 3 = 36.","assunto":"Princípio Fundamental da Contagem"},{"id":"F1-04","fase":1,"enunciado":"Na Câmara de Entrada, há 5 opções de interruptores, 2 de painéis e 4 de luzes. Quantas escolhas completas diferentes são possíveis?","resposta":40,"resolucao":"Pelo Princípio Fundamental da Contagem, multiplicamos as opções independentes: 5 × 2 × 4 = 40.","assunto":"Princípio Fundamental da Contagem"},{"id":"F1-05","fase":1,"enunciado":"Na Câmara de Entrada, há 3 opções de máscaras, 5 de luvas e 2 de cartões. Quantas escolhas completas diferentes são possíveis?","resposta":30,"resolucao":"Pelo Princípio Fundamental da Contagem, multiplicamos as opções independentes: 3 × 5 × 2 = 30.","assunto":"Princípio Fundamental da Contagem"},{"id":"F1-06","fase":1,"enunciado":"Na Câmara de Entrada, há 4 opções de cabos, 4 de conectores e 2 de sensores. Quantas escolhas completas diferentes são possíveis?","resposta":32,"resolucao":"Pelo Princípio Fundamental da Contagem, multiplicamos as opções independentes: 4 × 4 × 2 = 32.","assunto":"Princípio Fundamental da Contagem"},{"id":"F1-07","fase":1,"enunciado":"Na Câmara de Entrada, há 2 opções de salas, 5 de armários e 5 de fichas. Quantas escolhas completas diferentes são possíveis?","resposta":50,"resolucao":"Pelo Princípio Fundamental da Contagem, multiplicamos as opções independentes: 2 × 5 × 5 = 50.","assunto":"Princípio Fundamental da Contagem"},{"id":"F1-08","fase":1,"enunciado":"Na Câmara de Entrada, há 3 opções de rotas, 3 de escadas e 4 de elevadores. Quantas escolhas completas diferentes são possíveis?","resposta":36,"resolucao":"Pelo Princípio Fundamental da Contagem, multiplicamos as opções independentes: 3 × 3 × 4 = 36.","assunto":"Princípio Fundamental da Contagem"},{"id":"F1-09","fase":1,"enunciado":"Na Câmara de Entrada, há 5 opções de botões, 3 de cores e 2 de formatos. Quantas escolhas completas diferentes são possíveis?","resposta":30,"resolucao":"Pelo Princípio Fundamental da Contagem, multiplicamos as opções independentes: 5 × 3 × 2 = 30.","assunto":"Princípio Fundamental da Contagem"},{"id":"F1-10","fase":1,"enunciado":"Na Câmara de Entrada, há 4 opções de terminais, 2 de antenas e 5 de frequências. Quantas escolhas completas diferentes são possíveis?","resposta":40,"resolucao":"Pelo Princípio Fundamental da Contagem, multiplicamos as opções independentes: 4 × 2 × 5 = 40.","assunto":"Princípio Fundamental da Contagem"},{"id":"F2-01","fase":2,"enunciado":"O painel de anagramas exibe LETRA. Quantas sequências distintas podem ser formadas usando todas as letras exatamente uma vez?","resposta":120,"resolucao":"Permutação com repetição: 5! / (1) = 120. As letras iguais não produzem sequências novas.","assunto":"Permutação simples/com repetição"},{"id":"F2-02","fase":2,"enunciado":"O painel de anagramas exibe RADAR. Quantas sequências distintas podem ser formadas usando todas as letras exatamente uma vez?","resposta":30,"resolucao":"Permutação com repetição: 5! / (2! × 2!) = 30. As letras iguais não produzem sequências novas.","assunto":"Permutação simples/com repetição"},{"id":"F2-03","fase":2,"enunciado":"O painel de anagramas exibe CASA. Quantas sequências distintas podem ser formadas usando todas as letras exatamente uma vez?","resposta":12,"resolucao":"Permutação com repetição: 4! / (2!) = 12. As letras iguais não produzem sequências novas.","assunto":"Permutação simples/com repetição"},{"id":"F2-04","fase":2,"enunciado":"O painel de anagramas exibe ARARA. Quantas sequências distintas podem ser formadas usando todas as letras exatamente uma vez?","resposta":10,"resolucao":"Permutação com repetição: 5! / (3! × 2!) = 10. As letras iguais não produzem sequências novas.","assunto":"Permutação simples/com repetição"},{"id":"F2-05","fase":2,"enunciado":"O painel de anagramas exibe SALA. Quantas sequências distintas podem ser formadas usando todas as letras exatamente uma vez?","resposta":12,"resolucao":"Permutação com repetição: 4! / (2!) = 12. As letras iguais não produzem sequências novas.","assunto":"Permutação simples/com repetição"},{"id":"F2-06","fase":2,"enunciado":"O painel de anagramas exibe BANANA. Quantas sequências distintas podem ser formadas usando todas as letras exatamente uma vez?","resposta":60,"resolucao":"Permutação com repetição: 6! / (3! × 2!) = 60. As letras iguais não produzem sequências novas.","assunto":"Permutação simples/com repetição"},{"id":"F2-07","fase":2,"enunciado":"O painel de anagramas exibe MALA. Quantas sequências distintas podem ser formadas usando todas as letras exatamente uma vez?","resposta":12,"resolucao":"Permutação com repetição: 4! / (2!) = 12. As letras iguais não produzem sequências novas.","assunto":"Permutação simples/com repetição"},{"id":"F2-08","fase":2,"enunciado":"O painel de anagramas exibe TETO. Quantas sequências distintas podem ser formadas usando todas as letras exatamente uma vez?","resposta":12,"resolucao":"Permutação com repetição: 4! / (2!) = 12. As letras iguais não produzem sequências novas.","assunto":"Permutação simples/com repetição"},{"id":"F2-09","fase":2,"enunciado":"O painel de anagramas exibe OSSO. Quantas sequências distintas podem ser formadas usando todas as letras exatamente uma vez?","resposta":6,"resolucao":"Permutação com repetição: 4! / (2! × 2!) = 6. As letras iguais não produzem sequências novas.","assunto":"Permutação simples/com repetição"},{"id":"F2-10","fase":2,"enunciado":"O painel de anagramas exibe LIVRO. Quantas sequências distintas podem ser formadas usando todas as letras exatamente uma vez?","resposta":120,"resolucao":"Permutação com repetição: 5! / (1) = 120. As letras iguais não produzem sequências novas.","assunto":"Permutação simples/com repetição"},{"id":"F3-01","fase":3,"enunciado":"Na Sala dos Guardiões, existem 5 candidatos distintos. É preciso selecionar dois guardiões para cargos diferentes, sem repetir candidatos. De quantas maneiras isso pode ser feito?","resposta":20,"resolucao":"Como a ordem importa, usamos arranjo simples: A(5,2) = 5! / (5−2)! = 20.","assunto":"Arranjo simples"},{"id":"F3-02","fase":3,"enunciado":"Na Sala dos Guardiões, existem 6 candidatos distintos. É preciso definir comandante e vice-comandante, sem repetir candidatos. De quantas maneiras isso pode ser feito?","resposta":30,"resolucao":"Como a ordem importa, usamos arranjo simples: A(6,2) = 6! / (6−2)! = 30.","assunto":"Arranjo simples"},{"id":"F3-03","fase":3,"enunciado":"Na Sala dos Guardiões, existem 7 candidatos distintos. É preciso atribuir primeiro, segundo e terceiro sensores, sem repetir candidatos. De quantas maneiras isso pode ser feito?","resposta":210,"resolucao":"Como a ordem importa, usamos arranjo simples: A(7,3) = 7! / (7−3)! = 210.","assunto":"Arranjo simples"},{"id":"F3-04","fase":3,"enunciado":"Na Sala dos Guardiões, existem 5 candidatos distintos. É preciso organizar três posições de vigilância, sem repetir candidatos. De quantas maneiras isso pode ser feito?","resposta":60,"resolucao":"Como a ordem importa, usamos arranjo simples: A(5,3) = 5! / (5−3)! = 60.","assunto":"Arranjo simples"},{"id":"F3-05","fase":3,"enunciado":"Na Sala dos Guardiões, existem 8 candidatos distintos. É preciso designar operador e substituto, sem repetir candidatos. De quantas maneiras isso pode ser feito?","resposta":56,"resolucao":"Como a ordem importa, usamos arranjo simples: A(8,2) = 8! / (8−2)! = 56.","assunto":"Arranjo simples"},{"id":"F3-06","fase":3,"enunciado":"Na Sala dos Guardiões, existem 6 candidatos distintos. É preciso ocupar três assentos numerados, sem repetir candidatos. De quantas maneiras isso pode ser feito?","resposta":120,"resolucao":"Como a ordem importa, usamos arranjo simples: A(6,3) = 6! / (6−3)! = 120.","assunto":"Arranjo simples"},{"id":"F3-07","fase":3,"enunciado":"Na Sala dos Guardiões, existem 7 candidatos distintos. É preciso escolher líder e explorador, sem repetir candidatos. De quantas maneiras isso pode ser feito?","resposta":42,"resolucao":"Como a ordem importa, usamos arranjo simples: A(7,2) = 7! / (7−2)! = 42.","assunto":"Arranjo simples"},{"id":"F3-08","fase":3,"enunciado":"Na Sala dos Guardiões, existem 8 candidatos distintos. É preciso colocar três pilotos em postos distintos, sem repetir candidatos. De quantas maneiras isso pode ser feito?","resposta":336,"resolucao":"Como a ordem importa, usamos arranjo simples: A(8,3) = 8! / (8−3)! = 336.","assunto":"Arranjo simples"},{"id":"F3-09","fase":3,"enunciado":"Na Sala dos Guardiões, existem 9 candidatos distintos. É preciso definir primeiro e segundo códigos, sem repetir candidatos. De quantas maneiras isso pode ser feito?","resposta":72,"resolucao":"Como a ordem importa, usamos arranjo simples: A(9,2) = 9! / (9−2)! = 72.","assunto":"Arranjo simples"},{"id":"F3-10","fase":3,"enunciado":"Na Sala dos Guardiões, existem 6 candidatos distintos. É preciso preencher quatro posições numeradas, sem repetir candidatos. De quantas maneiras isso pode ser feito?","resposta":360,"resolucao":"Como a ordem importa, usamos arranjo simples: A(6,4) = 6! / (6−4)! = 360.","assunto":"Arranjo simples"},{"id":"F4-01","fase":4,"enunciado":"No Cofre de Seleção, há 6 fusíveis diferentes. O mecanismo exige escolher 2 deles, sem considerar a ordem. Quantos grupos podem ser formados?","resposta":15,"resolucao":"A ordem não importa: C(6,2) = 6! / (2! × (6−2)!) = 15.","assunto":"Combinação simples"},{"id":"F4-02","fase":4,"enunciado":"No Cofre de Seleção, há 7 fragmentos diferentes. O mecanismo exige escolher 3 deles, sem considerar a ordem. Quantos grupos podem ser formados?","resposta":35,"resolucao":"A ordem não importa: C(7,3) = 7! / (3! × (7−3)!) = 35.","assunto":"Combinação simples"},{"id":"F4-03","fase":4,"enunciado":"No Cofre de Seleção, há 8 cartões diferentes. O mecanismo exige escolher 2 deles, sem considerar a ordem. Quantos grupos podem ser formados?","resposta":28,"resolucao":"A ordem não importa: C(8,2) = 8! / (2! × (8−2)!) = 28.","assunto":"Combinação simples"},{"id":"F4-04","fase":4,"enunciado":"No Cofre de Seleção, há 9 cristais diferentes. O mecanismo exige escolher 3 deles, sem considerar a ordem. Quantos grupos podem ser formados?","resposta":84,"resolucao":"A ordem não importa: C(9,3) = 9! / (3! × (9−3)!) = 84.","assunto":"Combinação simples"},{"id":"F4-05","fase":4,"enunciado":"No Cofre de Seleção, há 10 engrenagens diferentes. O mecanismo exige escolher 2 deles, sem considerar a ordem. Quantos grupos podem ser formados?","resposta":45,"resolucao":"A ordem não importa: C(10,2) = 10! / (2! × (10−2)!) = 45.","assunto":"Combinação simples"},{"id":"F4-06","fase":4,"enunciado":"No Cofre de Seleção, há 8 placas diferentes. O mecanismo exige escolher 4 deles, sem considerar a ordem. Quantos grupos podem ser formados?","resposta":70,"resolucao":"A ordem não importa: C(8,4) = 8! / (4! × (8−4)!) = 70.","assunto":"Combinação simples"},{"id":"F4-07","fase":4,"enunciado":"No Cofre de Seleção, há 7 mapas diferentes. O mecanismo exige escolher 2 deles, sem considerar a ordem. Quantos grupos podem ser formados?","resposta":21,"resolucao":"A ordem não importa: C(7,2) = 7! / (2! × (7−2)!) = 21.","assunto":"Combinação simples"},{"id":"F4-08","fase":4,"enunciado":"No Cofre de Seleção, há 9 peças diferentes. O mecanismo exige escolher 4 deles, sem considerar a ordem. Quantos grupos podem ser formados?","resposta":126,"resolucao":"A ordem não importa: C(9,4) = 9! / (4! × (9−4)!) = 126.","assunto":"Combinação simples"},{"id":"F4-09","fase":4,"enunciado":"No Cofre de Seleção, há 10 amostras diferentes. O mecanismo exige escolher 3 deles, sem considerar a ordem. Quantos grupos podem ser formados?","resposta":120,"resolucao":"A ordem não importa: C(10,3) = 10! / (3! × (10−3)!) = 120.","assunto":"Combinação simples"},{"id":"F4-10","fase":4,"enunciado":"No Cofre de Seleção, há 6 chaves diferentes. O mecanismo exige escolher 3 deles, sem considerar a ordem. Quantos grupos podem ser formados?","resposta":20,"resolucao":"A ordem não importa: C(6,3) = 6! / (3! × (6−3)!) = 20.","assunto":"Combinação simples"},{"id":"F5-01","fase":5,"enunciado":"No corredor final, 5 robôs distintos ficarão em fila. Os robôs A e B devem permanecer lado a lado. Quantas filas são possíveis?","resposta":48,"resolucao":"Tratamos A e B como um bloco: há (5−1)! arranjos dos blocos e 2! ordens internas. Total: 2 × (5−1)! = 48.","assunto":"Permutação com restrição"},{"id":"F5-02","fase":5,"enunciado":"No corredor final, 6 robôs distintos ficarão em fila. Os robôs A e B devem permanecer lado a lado. Quantas filas são possíveis?","resposta":240,"resolucao":"Tratamos A e B como um bloco: há (6−1)! arranjos dos blocos e 2! ordens internas. Total: 2 × (6−1)! = 240.","assunto":"Permutação com restrição"},{"id":"F5-03","fase":5,"enunciado":"No corredor final, 7 robôs distintos ficarão em fila. Os robôs A e B devem permanecer lado a lado. Quantas filas são possíveis?","resposta":1440,"resolucao":"Tratamos A e B como um bloco: há (7−1)! arranjos dos blocos e 2! ordens internas. Total: 2 × (7−1)! = 1440.","assunto":"Permutação com restrição"},{"id":"F5-04","fase":5,"enunciado":"No corredor final, 8 robôs distintos ficarão em fila. Os robôs A e B devem permanecer lado a lado. Quantas filas são possíveis?","resposta":10080,"resolucao":"Tratamos A e B como um bloco: há (8−1)! arranjos dos blocos e 2! ordens internas. Total: 2 × (8−1)! = 10080.","assunto":"Permutação com restrição"},{"id":"F5-05","fase":5,"enunciado":"Na central de fuga, 6 técnicos distintos devem formar uma fila, mas A e B não podem ficar lado a lado. Quantas filas são permitidas?","resposta":480,"resolucao":"Todas as filas: 6!. Subtraímos as que têm A e B juntos: 2 × (6−1)!. Resultado: 480.","assunto":"Princípio da exclusão / permutação"},{"id":"F5-06","fase":5,"enunciado":"Na central de fuga, 7 técnicos distintos devem formar uma fila, mas A e B não podem ficar lado a lado. Quantas filas são permitidas?","resposta":3600,"resolucao":"Todas as filas: 7!. Subtraímos as que têm A e B juntos: 2 × (7−1)!. Resultado: 3600.","assunto":"Princípio da exclusão / permutação"},{"id":"F5-07","fase":5,"enunciado":"Na central de fuga, 8 técnicos distintos devem formar uma fila, mas A e B não podem ficar lado a lado. Quantas filas são permitidas?","resposta":30240,"resolucao":"Todas as filas: 8!. Subtraímos as que têm A e B juntos: 2 × (8−1)!. Resultado: 30240.","assunto":"Princípio da exclusão / permutação"},{"id":"F5-08","fase":5,"enunciado":"O último cadeado exige uma equipe de 3 pessoas escolhidas entre 4 pesquisadores e 3 exploradores. É obrigatório haver exatamente 1 pesquisador. Quantas equipes diferentes podem ser formadas?","resposta":12,"resolucao":"Escolhemos 1 dos 4 pesquisadores e 2 dos 3 exploradores. Pelo produto: C(4,1) × C(3,2) = 12.","assunto":"Combinação com restrição"},{"id":"F5-09","fase":5,"enunciado":"O último cadeado exige uma equipe de 3 pessoas escolhidas entre 5 pesquisadores e 4 exploradores. É obrigatório haver exatamente 1 pesquisador. Quantas equipes diferentes podem ser formadas?","resposta":30,"resolucao":"Escolhemos 1 dos 5 pesquisadores e 2 dos 4 exploradores. Pelo produto: C(5,1) × C(4,2) = 30.","assunto":"Combinação com restrição"},{"id":"F5-10","fase":5,"enunciado":"O último cadeado exige uma equipe de 4 pessoas escolhidas entre 6 pesquisadores e 3 exploradores. É obrigatório haver exatamente 1 pesquisador. Quantas equipes diferentes podem ser formadas?","resposta":6,"resolucao":"Escolhemos 1 dos 6 pesquisadores e 3 dos 3 exploradores. Pelo produto: C(6,1) × C(3,3) = 6.","assunto":"Combinação com restrição"}]</script>
+  <script>
+'use strict';
+/*
+ * Jardim de Códigos — trilha ambiente instrumental original (2026).
+ * Composição e arranjo disponibilizados para uso livre sob CC0 1.0 Universal.
+ * Áudio sintetizado pelo navegador: não há gravações, downloads nem dependências externas.
+ */
+(() => {
+  const toggle = document.getElementById('amb-toggle');
+  const slider = document.getElementById('amb-volume');
+  const label = document.getElementById('amb-status');
+  if (!toggle || !slider || !label) return;
+
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  const CHORDS = [
+    [48, 52, 55, 59], [45, 48, 52, 55], [41, 45, 48, 52], [43, 47, 50, 52]
+  ];
+  const MELODY = [
+    [72, null, 76, 79, null, 76, 74, null],
+    [72, null, 76, 79, null, 81, 79, null],
+    [69, null, 72, 76, null, 72, 69, null],
+    [71, null, 74, 76, null, 74, 71, null]
+  ];
+  const BEAT = 60 / 72 / 2;
+  let context = null, master = null, timer = null, nextTime = 0;
+  let step = 0, enabled = true, started = false, playing = false;
+
+  function frequency(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
+  function tone(note, at, duration, strength, kind) {
+    const osc = context.createOscillator();
+    const gain = context.createGain();
+    osc.type = kind;
+    osc.frequency.setValueAtTime(frequency(note), at);
+    gain.gain.setValueAtTime(0.00001, at);
+    gain.gain.linearRampToValueAtTime(strength, at + (kind === 'sine' ? .85 : .035));
+    gain.gain.exponentialRampToValueAtTime(0.00001, at + duration);
+    osc.connect(gain).connect(master);
+    osc.start(at);
+    osc.stop(at + duration + .02);
+  }
+  function schedule(at, position) {
+    const current = position % 128;
+    const chordIndex = Math.floor((current % 64) / 16);
+    const chord = CHORDS[chordIndex];
+    const measureStep = current % 16;
+    if (measureStep === 0) {
+      chord.forEach((note, index) => tone(note, at, 6.5, index === 0 ? .035 : .025, 'sine'));
+    }
+    if (current % 2 === 0 && (current % 16) !== 14) {
+      const melodyIndex = Math.floor((current % 16) / 2);
+      const note = MELODY[chordIndex][melodyIndex];
+      if (note != null) {
+        const variation = current >= 64 && melodyIndex === 3 ? 2 : 0;
+        tone(note + variation, at, 1.65, .062, 'triangle');
+        if (melodyIndex === 0 || melodyIndex === 4) tone(note + 12, at, 1.3, .012, 'sine');
+      }
+    }
+  }
+  function pump() {
+    if (!context || !playing) return;
+    while (nextTime < context.currentTime + .45) {
+      schedule(nextTime, step);
+      nextTime += BEAT;
+      step = (step + 1) % 128;
+    }
+  }
+  function updateUI() {
+    toggle.textContent = enabled ? '♫ Música: ligada' : '♫ Música: pausada';
+    toggle.setAttribute('aria-pressed', String(enabled));
+    label.textContent = enabled ? 'Ambiente calmo · CC0' : 'Música pausada';
+  }
+  async function startMusic() {
+    if (!AudioContextClass || !enabled || playing) return;
+    try {
+      context ||= new AudioContextClass();
+      if (!master) {
+        master = context.createGain();
+        master.connect(context.destination);
+      }
+      master.gain.setTargetAtTime(Number(slider.value) / 100 * .32, context.currentTime, .05);
+      await context.resume();
+      playing = true;
+      nextTime = context.currentTime + .06;
+      pump();
+      timer = window.setInterval(pump, 120);
+    } catch (_) {
+      label.textContent = 'Música indisponível neste navegador';
+    }
+  }
+  function pauseMusic() {
+    playing = false;
+    if (timer !== null) window.clearInterval(timer);
+    timer = null;
+    if (master && context) master.gain.setTargetAtTime(0, context.currentTime, .03);
+  }
+  toggle.addEventListener('click', () => {
+    enabled = !enabled;
+    if (!enabled) pauseMusic();
+    else if (started) void startMusic();
+    updateUI();
+  });
+  slider.addEventListener('input', () => {
+    if (context && master && playing) {
+      master.gain.setTargetAtTime(Number(slider.value) / 100 * .32, context.currentTime, .04);
+    }
+  });
+  ['start', 'restart'].forEach(id => {
+    document.getElementById(id)?.addEventListener('click', () => {
+      started = true;
+      if (enabled) void startMusic();
+    });
+  });
+  updateUI();
+  window.addEventListener('pagehide', pauseMusic);
+})();
+
+</script>
   <script>
 'use strict';
 // Núcleo do Escape Room: o jogo usa apenas recursos do navegador.
@@ -376,57 +487,6 @@ $('quit').addEventListener('click',() => {
 });
 $('sound').addEventListener('change', e => {
   document.querySelector('.audio-toggle').setAttribute('aria-label',e.target.checked?'Efeitos sonoros ativados':'Efeitos sonoros desativados');
-});
-
-/* Trilha opcional: o jogador seleciona um arquivo de áudio local que pode utilizar.
-   O projeto não distribui gravações comerciais nem baixa músicas automaticamente. */
-const backgroundTrack = new Audio();
-backgroundTrack.loop = true;
-backgroundTrack.volume = 0.24;
-backgroundTrack.preload = 'none';
-let trackUrl = null;
-const musicButton = $('music-play');
-const musicStatus = $('music-status');
-function syncMusicButton() {
-  musicButton.textContent = backgroundTrack.paused ? '▶' : '❚❚';
-  musicButton.setAttribute('aria-label',backgroundTrack.paused?'Reproduzir música':'Pausar música');
-}
-$('music-file').addEventListener('change', async e => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-  if (!file.type.startsWith('audio/') && !/\.(mp3|ogg|wav|m4a)$/i.test(file.name)) {
-    musicStatus.textContent='Selecione um arquivo de áudio válido.';
-    return;
-  }
-  backgroundTrack.pause();
-  backgroundTrack.removeAttribute('src');
-  backgroundTrack.load();
-  if (trackUrl) URL.revokeObjectURL(trackUrl);
-  trackUrl = URL.createObjectURL(file);
-  backgroundTrack.src = trackUrl;
-  musicStatus.textContent = file.name.length > 28 ? file.name.slice(0,25)+'…' : file.name;
-  musicStatus.title = file.name;
-  musicButton.disabled=false;
-  syncMusicButton();
-  try { await backgroundTrack.play(); }
-  catch (_) { musicStatus.title = 'Clique em reproduzir para ouvir '+file.name; }
-  syncMusicButton();
-});
-musicButton.addEventListener('click', async () => {
-  if (!backgroundTrack.src) return;
-  if (!backgroundTrack.paused) backgroundTrack.pause();
-  else {
-    try { await backgroundTrack.play(); }
-    catch (_) { musicStatus.textContent='Não foi possível reproduzir o arquivo.'; }
-  }
-  syncMusicButton();
-});
-$('music-volume').addEventListener('input',e => { backgroundTrack.volume=Number(e.target.value)/100; });
-backgroundTrack.addEventListener('ended',syncMusicButton);
-backgroundTrack.addEventListener('error',() => {
-  musicStatus.textContent='Formato de áudio não suportado.';
-  backgroundTrack.pause();
-  syncMusicButton();
 });
 
 </script>

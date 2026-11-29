@@ -1,33 +1,39 @@
-# Projeto 2 — Escape Room de Análise Combinatória
+# Projeto 2 — Escape Room: O Código das Cinco Câmaras
 
-Projeto acadêmico de Matemática Discreta (UTFPR).
+Jogo de Análise Combinatória desenvolvido para a disciplina de Matemática Discreta (UTFPR).
 
-## Jogar
+## Execução
 
-Abra `index.html` no navegador para executar o jogo com a interface completa. Para utilizar um único arquivo sem dependências, abra `JOGAR_OFFLINE.html`.
+- Abra `index.html` com todos os arquivos da pasta para executar a versão do projeto.
+- Ou abra `JOGAR_OFFLINE.html`, que contém todo o código do jogo e a música em um arquivo único, sem necessidade de internet.
+- Ao clicar em **Iniciar missão**, a música ambiente começa; use os controles **Música** e **Volume** na barra superior para pausar ou ajustar.
+- A opção **Som** liga e desliga os efeitos dos desafios separadamente.
 
 ## Arquivos
 
-- `index.html`: página principal do jogo.
-- `style.css`: estilos e adaptação para celulares.
-- `app.js`: lógica de fases, sorteios, acertos, erros e cronômetro.
-- `questoes.json`: versão independente do banco de 50 questões (o jogo traz o mesmo banco embutido no HTML para funcionar offline).
-- `JOGAR_OFFLINE.html`: versão completa em um só arquivo.
+- `index.html`: interface do jogo.
+- `style.css`: identidade visual e layout responsivo.
+- `app.js`: regras, etapas, erros, pontuação e cronômetro.
+- `musica-ambiente.js`: trilha instrumental original, sintetizada no navegador.
+- `questoes.json`: 50 questões para consulta; a versão executável já inclui o banco de questões.
+- `JOGAR_OFFLINE.html`: jogo autônomo (HTML, CSS e scripts em um arquivo).
 - `BANCO_DE_QUESTOES.md`: enunciados, respostas e resoluções.
-- `APRESENTACAO.md`: roteiro da apresentação.
+- `APRESENTACAO.md`: roteiro da apresentação do projeto.
 
 ## Regras
 
-Cinco fases, com 1, 2, 2, 3 e 4 acertos necessários, respectivamente (12 ao todo); 10 questões por fase; sorteio sem repetição até esgotar a fase; limite de 15 minutos ou 8 erros; opção de reiniciar.
+Cinco fases com metas de 1, 2, 2, 3 e 4 acertos (12 no total). São 10 questões por fase, sorteadas sem repetição durante a partida. Limite de 15 minutos ou 8 erros. Possibilidade de reinício.
 
-## Publicação
+## Trilha sonora e direitos de uso
 
-Para disponibilizar na internet, ative o GitHub Pages em **Settings → Pages → Deploy from a branch**, selecione a branch `main` e a pasta `/ (root)`, caso a página esteja na raiz de um repositório dedicado. Como este projeto está em uma subpasta de um repositório de disciplina, o caminho do jogo após a ativação do Pages na raiz será `/Projeto-2-Escape-Room/`.
+**Jardim de Códigos** é uma trilha instrumental calma, criada para este jogo, com sintetização em tempo real (teclas suaves e acordes prolongados), sem utilizar gravações comerciais. A composição e o arranjo são disponibilizados sob **CC0 1.0 Universal**, para uso livre inclusive em apresentações e publicações, sem necessidade de crédito.
 
-Antes da entrega, a equipe deve testar o funcionamento do jogo, conferir as resoluções matemáticas e preparar a demonstração.
+Licença: https://creativecommons.org/publicdomain/zero/1.0/deed.pt_BR
 
-## Trilha sonora opcional
+O áudio só começa depois do clique do jogador devido às políticas dos navegadores. A música toca continuamente e reinicia sua sequência ao terminar o ciclo de aproximadamente 53 segundos. O controle de volume é independente dos efeitos sonoros das respostas.
 
-Na barra superior, clique em **Escolher música** para selecionar um arquivo de áudio do seu dispositivo (MP3, OGG, WAV ou M4A). A música toca em repetição e possui controles de pausa e volume independentes dos efeitos do jogo. Caso o navegador bloqueie o início do áudio, clique em **Reproduzir**. A seleção é local e precisa ser refeita após recarregar a página.
+## Publicação no GitHub Pages
 
-Se quiser utilizar **Rockin' in the Free World**, selecione uma cópia do áudio para a qual tenha autorização de uso. O repositório não inclui a gravação nem faz download de serviços de streaming.
+Para colocar o jogo on-line, configure o GitHub Pages para publicar a branch `main`, pasta `/ (root)` do repositório. Depois, utilize o caminho `Projeto-2-Escape-Room/` no endereço do site.
+
+Antes da entrega, a equipe deve validar a correção dos cálculos, testar a navegação e preparar a demonstração.

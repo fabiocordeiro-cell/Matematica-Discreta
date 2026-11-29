@@ -59,15 +59,11 @@ body[data-phase="5"] .scene-visual{background:radial-gradient(ellipse at 50% 48%
 @media(max-width:360px){.identity-copy strong{font-size:9px}.identity-copy small{font-size:7px}.room span{font-size:8px}.challenge-pin{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-
-/* Controles independentes para música de fundo selecionada pelo jogador */
-.music-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;border:1px solid #314654;background:#12212e;border-radius:12px;padding:7px 9px;max-width:100%}
-.music-file-label,.music-action{border:1px solid #3d6570;background:#1b3440;color:#bff8eb;border-radius:8px;padding:8px 10px;cursor:pointer;font-family:inherit;font-size:12px;white-space:nowrap}
-.music-file-label:hover,.music-action:hover:not(:disabled){background:#29505b}
-#music-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-#music-file:focus-visible+.music-action,.music-file-label:focus-within{outline:2px solid #a4eada;outline-offset:2px}
-.music-action:disabled{opacity:.45;cursor:not-allowed}
-.music-volume-label{font-size:11px;color:#c0cfd5}
-#music-volume{width:74px;accent-color:#7de4c8}
-#music-status{font-size:10px;color:#9bc2c1;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:760px){.header-actions{flex-wrap:wrap;justify-content:flex-end;gap:8px}.music-controls{order:3;width:100%;justify-content:flex-end}.music-file-label{padding:7px}#music-status{max-width:105px}}
+/* Trilha tranquila sintetizada em tempo real, independente dos efeitos de resposta. */
+.ambient-controls{display:flex;gap:9px;align-items:center;padding:6px 10px;border:1px solid #2b4850;border-radius:12px;background:rgba(10,37,42,.84);max-width:100%;min-width:0}
+.ambient-button{background:#163b42;border:1px solid #2d7978;border-radius:8px;color:#c5fff1;font-family:inherit;font-size:11px;padding:8px 10px;cursor:pointer;white-space:nowrap}
+.ambient-button:hover{background:#1c5558}.ambient-button:focus-visible{outline:2px solid #c5fff1;outline-offset:2px}
+.ambient-volume-label,.ambient-status{font-size:10px;color:#a5d6d1;white-space:nowrap}
+#amb-volume{width:75px;accent-color:#8be5ce;cursor:pointer}
+@media(max-width:1030px){.header-actions{flex-wrap:wrap;justify-content:flex-end;gap:10px}.ambient-controls{order:3;width:100%;justify-content:flex-end}
+@media(max-width:440px){.ambient-controls{gap:6px;padding:5px 7px}.ambient-button{padding:7px}.ambient-status{max-width:105px;overflow:hidden;text-overflow:ellipsis}#amb-volume{width:54px}}
