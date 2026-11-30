@@ -1,39 +1,52 @@
-# Projeto 2 — Escape Room: O Código das Cinco Câmaras
+# Projeto 2 — O Código das Cinco Câmaras
 
-Jogo de Análise Combinatória desenvolvido para a disciplina de Matemática Discreta (UTFPR).
+**Aluno:** Fabio Rodrigo Cordeiro  
+**Professor:** Alireza Mohebi Ashtiani  
+**Disciplina:** Matemática Discreta — UTFPR (2026/2)
 
-## Execução
+O Código das Cinco Câmaras é um jogo educativo em formato Escape Room. O jogador precisa resolver desafios de Análise Combinatória para desbloquear cinco ambientes e escapar do laboratório.
 
-- Abra `index.html` com todos os arquivos da pasta para executar a versão do projeto.
-- Ou abra `JOGAR_OFFLINE.html`, que contém todo o código do jogo e a música em um arquivo único, sem necessidade de internet.
-- Ao clicar em **Iniciar missão**, a música ambiente começa; use os controles **Música** e **Volume** na barra superior para pausar ou ajustar.
-- A opção **Som** liga e desliga os efeitos dos desafios separadamente.
+## Como jogar
 
-## Arquivos
-
-- `index.html`: interface do jogo.
-- `style.css`: identidade visual e layout responsivo.
-- `app.js`: regras, etapas, erros, pontuação e cronômetro.
-- `musica-ambiente.js`: trilha instrumental original, sintetizada no navegador.
-- `questoes.json`: 50 questões para consulta; a versão executável já inclui o banco de questões.
-- `JOGAR_OFFLINE.html`: jogo autônomo (HTML, CSS e scripts em um arquivo).
-- `BANCO_DE_QUESTOES.md`: enunciados, respostas e resoluções.
-- `APRESENTACAO.md`: roteiro da apresentação do projeto.
+1. Clique em **Code → Download ZIP** na página do repositório.
+2. Extraia o ZIP e abra a pasta `Projeto-2-Escape-Room`.
+3. Execute `JOGAR_OFFLINE.html` no navegador. Não é necessário instalar programas ou estar conectado à internet.
+4. Clique em **Iniciar missão**.
 
 ## Regras
 
-Cinco fases com metas de 1, 2, 2, 3 e 4 acertos (12 no total). São 10 questões por fase, sorteadas sem repetição durante a partida. Limite de 15 minutos ou 8 erros. Possibilidade de reinício.
+| Fase | Assunto | Acertos exigidos | Questões disponíveis |
+|---|---|---:|---:|
+| 1 | Contagem | 1 | 10 |
+| 2 | Permutações | 2 | 10 |
+| 3 | Arranjos | 2 | 10 |
+| 4 | Combinações | 3 | 10 |
+| 5 | Problemas com restrições | 4 | 10 |
 
-## Trilha sonora e direitos de uso
+O objetivo é alcançar 12 acertos em até 15 minutos. O limite de erros é 8, os acertos não são perdidos após uma falha e as questões não se repetem na mesma partida enquanto houver questões inéditas. É possível reiniciar o jogo.
 
-**Jardim de Códigos** é uma trilha instrumental calma, criada para este jogo, com sintetização em tempo real (teclas suaves e acordes prolongados), sem utilizar gravações comerciais. A composição e o arranjo são disponibilizados sob **CC0 1.0 Universal**, para uso livre inclusive em apresentações e publicações, sem necessidade de crédito.
+## Código-fonte
 
-Licença: https://creativecommons.org/publicdomain/zero/1.0/deed.pt_BR
+| Arquivo | Finalidade |
+|---|---|
+| `index.html` | Interface do jogo e questões incorporadas |
+| `style.css` | Visual, transições e layout responsivo |
+| `app.js` | Regras, sorteio, pontuação e cronômetro |
+| `musica-ambiente.js` | Trilha ambiente instrumental sintetizada no navegador |
+| `questoes.json` | 50 questões e gabaritos para consulta e edição |
+| `JOGAR_OFFLINE.html` | Jogo completo, pronto para execução em um único arquivo |
+| `CODIGO_FONTE_COMPLETO.txt` | Código reunido em um documento de consulta |
+| `GUIA_DE_EDICAO.md` | Instruções de modificação e manutenção |
+| `BANCO_DE_QUESTOES.md` | Questões, respostas e resoluções |
+| `ENTREGA_PROFESSOR.txt` | Texto de encaminhamento |
+| `APRESENTACAO.md` | Roteiro para apresentação |
 
-O áudio só começa depois do clique do jogador devido às políticas dos navegadores. A música toca continuamente e reinicia sua sequência ao terminar o ciclo de aproximadamente 53 segundos. O controle de volume é independente dos efeitos sonoros das respostas.
+Para alterar as questões, edite `questoes.json` e atualize a cópia do banco dentro de `index.html`. Os scripts e a interface podem ser modificados com qualquer editor de texto.
 
-## Publicação no GitHub Pages
+## Trilha sonora
 
-Para colocar o jogo on-line, configure o GitHub Pages para publicar a branch `main`, pasta `/ (root)` do repositório. Depois, utilize o caminho `Projeto-2-Escape-Room/` no endereço do site.
+A trilha **Jardim de Códigos** é uma composição instrumental original, disponibilizada sob CC0 1.0 Universal e reproduzida por síntese no navegador. Não contém gravações comerciais.
 
-Antes da entrega, a equipe deve validar a correção dos cálculos, testar a navegação e preparar a demonstração.
+## Apresentação
+
+O material de apresentação possui sete slides, com os dados do aluno, professor, disciplina, narrativa, fases, conteúdo matemático, tecnologia e roteiro de demonstração.
