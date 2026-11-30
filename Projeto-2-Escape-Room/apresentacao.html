@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Projeto 2 — Apresentação</title><style>
+*{box-sizing:border-box}html{font-family:Arial,sans-serif;background:#09121d;color:#f2fbf8}body{margin:0}
+.slide{display:none;min-height:calc(100vh - 65px);padding:5vw 8vw;flex-direction:column;justify-content:center;background:radial-gradient(circle at 90% 15%,#1d4649 0,transparent 45%),#09121d}
+.slide.active{display:flex}.eyebrow{color:#72e6cd;font-size:14px;font-weight:bold;letter-spacing:.2em}h1{font-size:clamp(34px,5vw,68px);max-width:1050px;line-height:1.08}p{font-size:clamp(17px,2.05vw,28px);line-height:1.5;color:#c0d2d8;max-width:1000px}.slide:first-child p:first-of-type{color:#72e6cd}
+.toolbar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;background:#11242d;padding:12px 26px;gap:12px;color:#acbec5}
+button{font:inherit;color:#d8fbf1;background:#1f4750;border:1px solid #4d9c8e;border-radius:8px;padding:10px 18px;cursor:pointer}button:disabled{opacity:.38;cursor:default}
+@media print{@page{size:landscape;margin:0}.slide{display:flex!important;min-height:100vh;page-break-after:always}.toolbar{display:none}}
+</style></head><body>
+<section class="slide active"><div class="eyebrow">UTFPR · MATEMÁTICA DISCRETA · PROJETO 2 · 1/7</div><h1>O CÓDIGO DAS CINCO CÂMARAS</h1><p>Escape Room digital de Análise Combinatória</p><p>Aluno: Fabio Rodrigo Cordeiro</p><p>Professor: Alireza Mohebi Ashtiani</p><p>Disciplina: Matemática Discreta · UTFPR · 2026/2</p></section>
+<section class="slide"><div class="eyebrow">UTFPR · MATEMÁTICA DISCRETA · PROJETO 2 · 2/7</div><h1>História e objetivo</h1><p>O laboratório está bloqueado. Cinco câmaras protegem a saída.</p><p>O jogador precisa resolver desafios de Análise Combinatória e acumular doze códigos para escapar.</p></section>
+<section class="slide"><div class="eyebrow">UTFPR · MATEMÁTICA DISCRETA · PROJETO 2 · 3/7</div><h1>As cinco fases</h1><p>1 · Entrada — Contagem — 1 acerto</p><p>2 · Arquivo — Permutações — 2 acertos</p><p>3 · Guardiões — Arranjos — 2 acertos</p><p>4 · Cofre — Combinações — 3 acertos</p><p>5 · Núcleo — Restrições — 4 acertos</p></section>
+<section class="slide"><div class="eyebrow">UTFPR · MATEMÁTICA DISCRETA · PROJETO 2 · 4/7</div><h1>Conteúdos matemáticos</h1><p>Princípio Fundamental da Contagem</p><p>Permutação simples e com repetição</p><p>Arranjo simples</p><p>Combinação simples</p><p>Problemas com restrições</p></section>
+<section class="slide"><div class="eyebrow">UTFPR · MATEMÁTICA DISCRETA · PROJETO 2 · 5/7</div><h1>Exemplo de desafio resolvido</h1><p>Seis robôs distintos formam uma fila. A e B precisam ficar juntos.</p><p>Considere A e B como um bloco: 5 objetos para ordenar.</p><p>2 × 5! = 2 × 120 = 240 filas possíveis.</p></section>
+<section class="slide"><div class="eyebrow">UTFPR · MATEMÁTICA DISCRETA · PROJETO 2 · 6/7</div><h1>Tecnologia e regras</h1><p>HTML — interface e estrutura</p><p>CSS — cenário, animações e responsividade</p><p>JavaScript — lógica, sorteio e validação</p><p>50 questões · 15 minutos · 8 erros máximos</p></section>
+<section class="slide"><div class="eyebrow">UTFPR · MATEMÁTICA DISCRETA · PROJETO 2 · 7/7</div><h1>Demonstração e conclusão</h1><p>Iniciar o jogo e apresentar a narrativa.</p><p>Responder uma questão e mostrar o cálculo.</p><p>Explicar erros, progresso e troca de fases.</p><p>Apresentar o repositório, o código-fonte e o banco de questões.</p></section>
+<nav class="toolbar"><button id="prev" disabled>Anterior</button><span id="counter">1 / 7</span><button id="next">Próximo</button></nav>
+<script>
+const slides=Array.from(document.querySelectorAll('.slide'));let active=0;
+function show(index){active=Math.max(0,Math.min(slides.length-1,index));slides.forEach((slide,i)=>slide.classList.toggle('active',i===active));document.getElementById('counter').textContent=(active+1)+' / '+slides.length;document.getElementById('prev').disabled=active===0;document.getElementById('next').disabled=active===slides.length-1;}
+document.getElementById('prev').onclick=()=>show(active-1);document.getElementById('next').onclick=()=>show(active+1);
+document.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key===' '){event.preventDefault();show(active+1);}else if(event.key==='ArrowLeft'){event.preventDefault();show(active-1);}});
+</script></body></html>
