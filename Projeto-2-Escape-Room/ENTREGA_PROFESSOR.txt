@@ -1,0 +1,14 @@
+Projeto 2 — Matemática Discreta (UTFPR)
+Aluno: Fabio Rodrigo Cordeiro
+Professor: Alireza Mohebi Ashtiani
+
+Professor, encaminho o trabalho “O Código das Cinco Câmaras”, um jogo digital no estilo Escape Room com desafios de Análise Combinatória, organizados em cinco fases.
+
+Repositório: https://github.com/fabiocordeiro-cell/Matematica-Discreta/tree/main/Projeto-2-Escape-Room
+
+Para executar o jogo, acesse o link, selecione “Code → Download ZIP”, extraia os arquivos e abra “JOGAR_OFFLINE.html” no navegador. O funcionamento não depende de conexão com a internet.
+
+O código pode ser consultado nos arquivos “index.html”, “style.css”, “app.js”, “musica-ambiente.js” e “questoes.json”. Também estão disponíveis “CODIGO_FONTE_COMPLETO.txt”, que reúne o código para leitura, “GUIA_DE_EDICAO.md”, com orientações de manutenção, e “BANCO_DE_QUESTOES.md”, com os enunciados e as resoluções.
+
+Atenciosamente,
+Fabio Rodrigo Cordeiro
